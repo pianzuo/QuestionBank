@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>试题库管理系统</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f6fb;
+        --panel: #ffffff;
+        --primary: #2c5eff;
+        --text: #1e2430;
+        --muted: #6b7280;
+        --border: #d8deeb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #eef3ff 0%, var(--bg) 100%);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 16px 24px;
+      }
+
+      .title {
+        margin: 0 0 16px;
+        font-size: 28px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        margin: 0 0 24px;
+        color: var(--muted);
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .tab {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: default;
+        user-select: none;
+      }
+
+      .tab.active {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(44, 94, 255, 0.08);
+        padding: 24px;
+      }
+
+      .section-title {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 6px;
+        color: var(--muted);
+      }
+
+      input,
+      select {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .actions {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .btn.primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn.ghost {
+        background: #eff3ff;
+        color: #2447c6;
+      }
+
+      .hint {
+        margin-top: 16px;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1 class="title">网页版试题库管理前端（原型）</h1>
+      <p class="subtitle">
+        目前为静态页面结构，包含数据库配置页与六类试题标签页，后续可接入 SQLite 配置与业务逻辑。
+      </p>
+
+      <nav class="tabs" aria-label="试题库标签页">
+        <div class="tab active">数据库配置</div>
+        <div class="tab">选择题</div>
+        <div class="tab">填空题</div>
+        <div class="tab">判断题</div>
+        <div class="tab">简单题</div>
+        <div class="tab">计算题</div>
+        <div class="tab">证明题</div>
+      </nav>
+
+      <section class="card" aria-labelledby="db-config-title">
+        <h2 id="db-config-title" class="section-title">数据库配置（SQLite）</h2>
+
+        <div class="form-grid">
+          <div>
+            <label for="db-engine">数据库引擎</label>
+            <select id="db-engine" name="db-engine">
+              <option selected>SQLite</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="db-file">数据库文件路径</label>
+            <input
+              id="db-file"
+              name="db-file"
+              type="text"
+              placeholder="例如：./data/question_bank.db"
+            />
+          </div>
+
+          <div>
+            <label for="encoding">字符编码</label>
+            <select id="encoding" name="encoding">
+              <option selected>UTF-8</option>
+              <option>GBK</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="timeout">连接超时（秒）</label>
+            <input id="timeout" name="timeout" type="number" min="1" value="30" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="button">测试连接</button>
+          <button class="btn ghost" type="button">保存配置</button>
+        </div>
+
+        <p class="hint">
+          提示：当前仅构建页面结构。后续可以为每个标签页增加题目列表、增删改查表单、导入导出与检索功能。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
