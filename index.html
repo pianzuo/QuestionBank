@@ -13,6 +13,10 @@
         --text: #1e2430;
         --muted: #6b7280;
         --border: #d8deeb;
+        --success-bg: #ecfdf3;
+        --success-text: #166534;
+        --error-bg: #fef2f2;
+        --error-text: #b91c1c;
       }
 
       * {
@@ -28,19 +32,20 @@
 
       .container {
         max-width: 1100px;
-        margin: 40px auto;
+        margin: 32px auto;
         padding: 0 16px 24px;
       }
 
       .title {
-        margin: 0 0 16px;
+        margin: 0 0 12px;
         font-size: 28px;
         font-weight: 700;
       }
 
       .subtitle {
-        margin: 0 0 24px;
+        margin: 0 0 20px;
         color: var(--muted);
+        line-height: 1.6;
       }
 
       .tabs {
@@ -57,8 +62,7 @@
         border-radius: 999px;
         padding: 8px 16px;
         font-size: 14px;
-        cursor: default;
-        user-select: none;
+        cursor: pointer;
       }
 
       .tab.active {
@@ -75,9 +79,16 @@
         padding: 24px;
       }
 
+      .panel {
+        display: none;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
       .section-title {
-        margin-top: 0;
-        margin-bottom: 20px;
+        margin: 0 0 20px;
         font-size: 20px;
       }
 
@@ -134,69 +145,173 @@
         color: var(--muted);
         line-height: 1.6;
       }
+
+      .status {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .status.success {
+        background: var(--success-bg);
+        color: var(--success-text);
+      }
+
+      .status.error {
+        background: var(--error-bg);
+        color: var(--error-text);
+      }
+
+      .field-list {
+        margin: 0;
+        padding-left: 20px;
+        line-height: 1.8;
+        color: #374151;
+      }
+
+      .small-muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
     </style>
   </head>
   <body>
     <main class="container">
-      <h1 class="title">网页版试题库管理前端（原型）</h1>
+      <h1 class="title">网页版试题库管理前端</h1>
       <p class="subtitle">
-        目前为静态页面结构，包含数据库配置页与六类试题标签页，后续可接入 SQLite 配置与业务逻辑。
+        SQLite 路径固定为 <code>./data/question_bank.db</code>。页面加载或点击“初始化数据库”时，会自动创建数据库及六类题目数据表。
       </p>
 
       <nav class="tabs" aria-label="试题库标签页">
-        <div class="tab active">数据库配置</div>
-        <div class="tab">选择题</div>
-        <div class="tab">填空题</div>
-        <div class="tab">判断题</div>
-        <div class="tab">简单题</div>
-        <div class="tab">计算题</div>
-        <div class="tab">证明题</div>
+        <button class="tab active" data-panel="db-config" type="button">数据库配置</button>
+        <button class="tab" data-panel="choice" type="button">选择题</button>
+        <button class="tab" data-panel="blank" type="button">填空题</button>
+        <button class="tab" data-panel="judgment" type="button">判断题</button>
+        <button class="tab" data-panel="short-answer" type="button">简单题</button>
+        <button class="tab" data-panel="calculation" type="button">计算题</button>
+        <button class="tab" data-panel="proof" type="button">证明题</button>
       </nav>
 
-      <section class="card" aria-labelledby="db-config-title">
-        <h2 id="db-config-title" class="section-title">数据库配置（SQLite）</h2>
+      <section class="card panel active" id="db-config">
+        <h2 class="section-title">数据库配置（SQLite）</h2>
 
         <div class="form-grid">
           <div>
             <label for="db-engine">数据库引擎</label>
-            <select id="db-engine" name="db-engine">
+            <select id="db-engine" disabled>
               <option selected>SQLite</option>
             </select>
           </div>
-
           <div>
-            <label for="db-file">数据库文件路径</label>
-            <input
-              id="db-file"
-              name="db-file"
-              type="text"
-              placeholder="例如：./data/question_bank.db"
-            />
+            <label for="db-file">数据库文件路径（固定）</label>
+            <input id="db-file" type="text" value="./data/question_bank.db" readonly />
           </div>
-
           <div>
-            <label for="encoding">字符编码</label>
-            <select id="encoding" name="encoding">
-              <option selected>UTF-8</option>
-              <option>GBK</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="timeout">连接超时（秒）</label>
-            <input id="timeout" name="timeout" type="number" min="1" value="30" />
+            <label for="table-count">初始化表数量</label>
+            <input id="table-count" type="text" value="6" readonly />
           </div>
         </div>
 
         <div class="actions">
-          <button class="btn primary" type="button">测试连接</button>
-          <button class="btn ghost" type="button">保存配置</button>
+          <button class="btn primary" id="init-db-btn" type="button">初始化数据库</button>
+          <button class="btn ghost" id="check-db-btn" type="button">检查连接</button>
         </div>
 
+        <div id="db-status" class="status" style="display: none"></div>
+
         <p class="hint">
-          提示：当前仅构建页面结构。后续可以为每个标签页增加题目列表、增删改查表单、导入导出与检索功能。
+          初始化会创建以下六张表：选择题、填空题、判断题、简单题、计算题、证明题。
         </p>
       </section>
+
+      <section class="card panel" id="choice">
+        <h2 class="section-title">选择题</h2>
+        <p class="small-muted">表字段：</p>
+        <ul class="field-list">
+          <li>年份、题目出处、题目知识点、难度、题干</li>
+          <li>选项A、选项B、选项C、选项D</li>
+          <li>答案、解析</li>
+        </ul>
+      </section>
+
+      <section class="card panel" id="blank">
+        <h2 class="section-title">填空题</h2>
+        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
+      </section>
+
+      <section class="card panel" id="judgment">
+        <h2 class="section-title">判断题</h2>
+        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
+      </section>
+
+      <section class="card panel" id="short-answer">
+        <h2 class="section-title">简单题</h2>
+        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
+      </section>
+
+      <section class="card panel" id="calculation">
+        <h2 class="section-title">计算题</h2>
+        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
+      </section>
+
+      <section class="card panel" id="proof">
+        <h2 class="section-title">证明题</h2>
+        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
+      </section>
     </main>
+
+    <script>
+      const tabs = document.querySelectorAll('.tab');
+      const panels = document.querySelectorAll('.panel');
+      const statusEl = document.getElementById('db-status');
+      const initBtn = document.getElementById('init-db-btn');
+      const checkBtn = document.getElementById('check-db-btn');
+
+      function setStatus(message, type = 'success') {
+        statusEl.textContent = message;
+        statusEl.className = `status ${type}`;
+        statusEl.style.display = 'block';
+      }
+
+      function switchPanel(panelId) {
+        tabs.forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.panel === panelId);
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === panelId);
+        });
+      }
+
+      async function initializeDatabase() {
+        try {
+          const response = await fetch('/api/init-db', { method: 'POST' });
+          const result = await response.json();
+
+          if (!response.ok || !result.ok) {
+            setStatus(result.error || '初始化失败。', 'error');
+            return;
+          }
+
+          const createdText = result.created ? '已新建数据库文件。' : '数据库文件已存在。';
+          setStatus(
+            `${createdText} 路径：${result.db_path}；已确保创建 ${result.tables.length} 张表。`,
+            'success'
+          );
+        } catch (error) {
+          setStatus(`请求失败：${error}`, 'error');
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchPanel(tab.dataset.panel));
+      });
+
+      initBtn.addEventListener('click', initializeDatabase);
+      checkBtn.addEventListener('click', initializeDatabase);
+
+      initializeDatabase();
+    </script>
   </body>
 </html>
