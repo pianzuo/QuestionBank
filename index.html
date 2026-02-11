@@ -3,14 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>试题库管理系统</title>
+    <title>试题库管理系统（纯前端）</title>
     <style>
       :root {
-        color-scheme: light;
         --bg: #f4f6fb;
-        --panel: #ffffff;
+        --panel: #fff;
         --primary: #2c5eff;
-        --text: #1e2430;
+        --text: #1f2937;
         --muted: #6b7280;
         --border: #d8deeb;
         --success-bg: #ecfdf3;
@@ -18,170 +17,65 @@
         --error-bg: #fef2f2;
         --error-text: #b91c1c;
       }
-
-      * {
-        box-sizing: border-box;
-      }
-
+      * { box-sizing: border-box; }
       body {
         margin: 0;
         font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
         color: var(--text);
         background: linear-gradient(180deg, #eef3ff 0%, var(--bg) 100%);
       }
-
-      .container {
-        max-width: 1100px;
-        margin: 32px auto;
-        padding: 0 16px 24px;
-      }
-
-      .title {
-        margin: 0 0 12px;
-        font-size: 28px;
-        font-weight: 700;
-      }
-
-      .subtitle {
-        margin: 0 0 20px;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 20px;
-      }
-
+      .container { max-width: 1100px; margin: 28px auto; padding: 0 16px 24px; }
+      .title { margin: 0 0 10px; font-size: 28px; }
+      .subtitle { margin: 0 0 18px; color: var(--muted); line-height: 1.6; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
       .tab {
         border: 1px solid var(--border);
-        background: var(--panel);
-        color: var(--text);
         border-radius: 999px;
-        padding: 8px 16px;
-        font-size: 14px;
+        background: var(--panel);
+        padding: 8px 14px;
         cursor: pointer;
       }
-
-      .tab.active {
-        background: var(--primary);
-        color: #fff;
-        border-color: var(--primary);
-      }
-
+      .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
       .card {
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 14px;
         box-shadow: 0 8px 24px rgba(44, 94, 255, 0.08);
-        padding: 24px;
+        padding: 22px;
       }
-
-      .panel {
-        display: none;
-      }
-
-      .panel.active {
-        display: block;
-      }
-
-      .section-title {
-        margin: 0 0 20px;
-        font-size: 20px;
-      }
-
+      .panel { display: none; }
+      .panel.active { display: block; }
+      .section-title { margin: 0 0 16px; font-size: 20px; }
       .form-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
       }
-
-      label {
-        display: block;
-        font-size: 14px;
-        margin-bottom: 6px;
-        color: var(--muted);
+      label { display: block; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+      input, select {
+        width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+        border-radius: 8px; font-size: 14px;
       }
-
-      input,
-      select {
-        width: 100%;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 10px 12px;
-        font-size: 14px;
-        outline: none;
-      }
-
-      .actions {
-        margin-top: 20px;
-        display: flex;
-        gap: 10px;
-      }
-
-      .btn {
-        border: none;
-        border-radius: 8px;
-        padding: 10px 16px;
-        font-size: 14px;
-        cursor: pointer;
-      }
-
-      .btn.primary {
-        background: var(--primary);
-        color: #fff;
-      }
-
-      .btn.ghost {
-        background: #eff3ff;
-        color: #2447c6;
-      }
-
-      .hint {
-        margin-top: 16px;
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .status {
-        margin-top: 14px;
-        padding: 10px 12px;
-        border-radius: 8px;
-        font-size: 13px;
-        line-height: 1.6;
-      }
-
-      .status.success {
-        background: var(--success-bg);
-        color: var(--success-text);
-      }
-
-      .status.error {
-        background: var(--error-bg);
-        color: var(--error-text);
-      }
-
-      .field-list {
-        margin: 0;
-        padding-left: 20px;
-        line-height: 1.8;
-        color: #374151;
-      }
-
-      .small-muted {
-        color: var(--muted);
-        font-size: 13px;
-      }
+      .actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn { border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+      .btn.primary { background: var(--primary); color: #fff; }
+      .btn.ghost { background: #eff3ff; color: #2447c6; }
+      .hint { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+      .status { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none; }
+      .status.success { display: block; background: var(--success-bg); color: var(--success-text); }
+      .status.error { display: block; background: var(--error-bg); color: var(--error-text); }
+      .field-list { margin: 0; padding-left: 20px; line-height: 1.8; }
+      .small-muted { color: var(--muted); font-size: 13px; }
+      code { background: #f2f5ff; padding: 2px 6px; border-radius: 6px; }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.min.js" defer></script>
   </head>
   <body>
     <main class="container">
-      <h1 class="title">网页版试题库管理前端</h1>
+      <h1 class="title">网页版试题库管理前端（纯前端版）</h1>
       <p class="subtitle">
-        SQLite 路径固定为 <code>./data/question_bank.db</code>。页面加载或点击“初始化数据库”时，会自动创建数据库及六类题目数据表。
+        不依赖后端。SQLite 在浏览器中完成初始化，并持久化到浏览器本地存储。逻辑数据库路径固定显示为
+        <code>./data/question_bank.db</code>。
       </p>
 
       <nav class="tabs" aria-label="试题库标签页">
@@ -196,33 +90,28 @@
 
       <section class="card panel active" id="db-config">
         <h2 class="section-title">数据库配置（SQLite）</h2>
-
         <div class="form-grid">
           <div>
-            <label for="db-engine">数据库引擎</label>
-            <select id="db-engine" disabled>
-              <option selected>SQLite</option>
-            </select>
+            <label>数据库引擎</label>
+            <select disabled><option selected>SQLite（浏览器内）</option></select>
           </div>
           <div>
-            <label for="db-file">数据库文件路径（固定）</label>
-            <input id="db-file" type="text" value="./data/question_bank.db" readonly />
+            <label>数据库文件路径（固定）</label>
+            <input type="text" value="./data/question_bank.db" readonly />
           </div>
           <div>
-            <label for="table-count">初始化表数量</label>
-            <input id="table-count" type="text" value="6" readonly />
+            <label>初始化表数量</label>
+            <input type="text" value="6" readonly />
           </div>
         </div>
-
         <div class="actions">
           <button class="btn primary" id="init-db-btn" type="button">初始化数据库</button>
-          <button class="btn ghost" id="check-db-btn" type="button">检查连接</button>
+          <button class="btn ghost" id="check-db-btn" type="button">检查数据库</button>
+          <button class="btn ghost" id="download-db-btn" type="button">下载 question_bank.db</button>
         </div>
-
-        <div id="db-status" class="status" style="display: none"></div>
-
+        <div id="db-status" class="status"></div>
         <p class="hint">
-          初始化会创建以下六张表：选择题、填空题、判断题、简单题、计算题、证明题。
+          首次初始化会创建六张表：选择题、填空题、判断题、简单题、计算题、证明题。数据库二进制内容保存在浏览器本地（localStorage）。
         </p>
       </section>
 
@@ -236,30 +125,11 @@
         </ul>
       </section>
 
-      <section class="card panel" id="blank">
-        <h2 class="section-title">填空题</h2>
-        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
-      </section>
-
-      <section class="card panel" id="judgment">
-        <h2 class="section-title">判断题</h2>
-        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
-      </section>
-
-      <section class="card panel" id="short-answer">
-        <h2 class="section-title">简单题</h2>
-        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
-      </section>
-
-      <section class="card panel" id="calculation">
-        <h2 class="section-title">计算题</h2>
-        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
-      </section>
-
-      <section class="card panel" id="proof">
-        <h2 class="section-title">证明题</h2>
-        <p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p>
-      </section>
+      <section class="card panel" id="blank"><h2 class="section-title">填空题</h2><p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p></section>
+      <section class="card panel" id="judgment"><h2 class="section-title">判断题</h2><p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p></section>
+      <section class="card panel" id="short-answer"><h2 class="section-title">简单题</h2><p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p></section>
+      <section class="card panel" id="calculation"><h2 class="section-title">计算题</h2><p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p></section>
+      <section class="card panel" id="proof"><h2 class="section-title">证明题</h2><p class="small-muted">表字段：年份、题目出处、题目知识点、难度、题干、答案、解析。</p></section>
     </main>
 
     <script>
@@ -268,48 +138,180 @@
       const statusEl = document.getElementById('db-status');
       const initBtn = document.getElementById('init-db-btn');
       const checkBtn = document.getElementById('check-db-btn');
+      const downloadBtn = document.getElementById('download-db-btn');
+
+      const STORAGE_KEY = 'question_bank_db_binary';
+      const WASM_PATH = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.wasm';
+      const TABLE_SQL = [
+        `CREATE TABLE IF NOT EXISTS choice_questions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          year INTEGER,
+          source TEXT,
+          knowledge_point TEXT,
+          difficulty TEXT,
+          stem TEXT,
+          option_a TEXT,
+          option_b TEXT,
+          option_c TEXT,
+          option_d TEXT,
+          answer TEXT,
+          analysis TEXT
+        );`,
+        `CREATE TABLE IF NOT EXISTS blank_questions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          year INTEGER,
+          source TEXT,
+          knowledge_point TEXT,
+          difficulty TEXT,
+          stem TEXT,
+          answer TEXT,
+          analysis TEXT
+        );`,
+        `CREATE TABLE IF NOT EXISTS judgment_questions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          year INTEGER,
+          source TEXT,
+          knowledge_point TEXT,
+          difficulty TEXT,
+          stem TEXT,
+          answer TEXT,
+          analysis TEXT
+        );`,
+        `CREATE TABLE IF NOT EXISTS short_answer_questions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          year INTEGER,
+          source TEXT,
+          knowledge_point TEXT,
+          difficulty TEXT,
+          stem TEXT,
+          answer TEXT,
+          analysis TEXT
+        );`,
+        `CREATE TABLE IF NOT EXISTS calculation_questions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          year INTEGER,
+          source TEXT,
+          knowledge_point TEXT,
+          difficulty TEXT,
+          stem TEXT,
+          answer TEXT,
+          analysis TEXT
+        );`,
+        `CREATE TABLE IF NOT EXISTS proof_questions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          year INTEGER,
+          source TEXT,
+          knowledge_point TEXT,
+          difficulty TEXT,
+          stem TEXT,
+          answer TEXT,
+          analysis TEXT
+        );`
+      ];
 
       function setStatus(message, type = 'success') {
-        statusEl.textContent = message;
         statusEl.className = `status ${type}`;
-        statusEl.style.display = 'block';
+        statusEl.textContent = message;
       }
 
       function switchPanel(panelId) {
-        tabs.forEach((tab) => {
-          tab.classList.toggle('active', tab.dataset.panel === panelId);
+        tabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.panel === panelId));
+        panels.forEach((panel) => panel.classList.toggle('active', panel.id === panelId));
+      }
+
+      function uint8ToBase64(uint8Array) {
+        let binary = '';
+        uint8Array.forEach((byte) => {
+          binary += String.fromCharCode(byte);
         });
-        panels.forEach((panel) => {
-          panel.classList.toggle('active', panel.id === panelId);
-        });
+        return btoa(binary);
+      }
+
+      function base64ToUint8(base64) {
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function getSqlJs() {
+        if (typeof window.initSqlJs !== 'function') {
+          throw new Error('sql.js 脚本尚未加载完成，请稍后重试。');
+        }
+        return window.initSqlJs({ locateFile: () => WASM_PATH });
+      }
+
+      async function openDatabase() {
+        const SQL = await getSqlJs();
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { SQL, db: new SQL.Database(), isNew: true };
+        return { SQL, db: new SQL.Database(base64ToUint8(raw)), isNew: false };
+      }
+
+      function saveDatabase(db) {
+        const binary = db.export();
+        localStorage.setItem(STORAGE_KEY, uint8ToBase64(binary));
       }
 
       async function initializeDatabase() {
+        let db;
         try {
-          const response = await fetch('/api/init-db', { method: 'POST' });
-          const result = await response.json();
-
-          if (!response.ok || !result.ok) {
-            setStatus(result.error || '初始化失败。', 'error');
-            return;
-          }
-
-          const createdText = result.created ? '已新建数据库文件。' : '数据库文件已存在。';
+          const opened = await openDatabase();
+          db = opened.db;
+          TABLE_SQL.forEach((sql) => db.run(sql));
+          saveDatabase(db);
           setStatus(
-            `${createdText} 路径：${result.db_path}；已确保创建 ${result.tables.length} 张表。`,
+            `${opened.isNew ? '已创建新数据库。' : '数据库已存在。'} 路径：./data/question_bank.db；已确保创建 6 张表。`,
             'success'
           );
         } catch (error) {
-          setStatus(`请求失败：${error}`, 'error');
+          setStatus(`初始化失败：${error.message || error}`, 'error');
+        } finally {
+          if (db) db.close();
         }
+      }
+
+      async function checkDatabase() {
+        let db;
+        try {
+          const opened = await openDatabase();
+          db = opened.db;
+          const result = db.exec("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;");
+          const names = result[0] ? result[0].values.map((row) => row[0]).filter((n) => n !== 'sqlite_sequence') : [];
+          setStatus(`检查成功：当前数据库包含 ${names.length} 张业务表（${names.join('、') || '无'}）。`, 'success');
+        } catch (error) {
+          setStatus(`检查失败：${error.message || error}`, 'error');
+        } finally {
+          if (db) db.close();
+        }
+      }
+
+      function downloadDatabase() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          setStatus('暂无数据库内容，请先执行“初始化数据库”。', 'error');
+          return;
+        }
+        const bytes = base64ToUint8(raw);
+        const blob = new Blob([bytes], { type: 'application/octet-stream' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'question_bank.db';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+        setStatus('已导出数据库文件 question_bank.db。', 'success');
       }
 
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => switchPanel(tab.dataset.panel));
       });
-
       initBtn.addEventListener('click', initializeDatabase);
-      checkBtn.addEventListener('click', initializeDatabase);
+      checkBtn.addEventListener('click', checkDatabase);
+      downloadBtn.addEventListener('click', downloadDatabase);
 
       initializeDatabase();
     </script>
